@@ -47,6 +47,16 @@ class ZC_SideBudgetComponent : ScriptComponent
 
 	protected static ref map<FactionKey, ZC_SideBudgetComponent> s_mBudgets = new map<FactionKey, ZC_SideBudgetComponent>();
 
+	static void GetSides(notnull array<FactionKey> outSides)
+	{
+		outSides.Clear();
+		foreach (FactionKey factionKey, ZC_SideBudgetComponent budget : s_mBudgets)
+		{
+			outSides.Insert(factionKey);
+		}
+		outSides.Sort();
+	}
+
 	static ZC_SideBudgetComponent GetForFaction(FactionKey factionKey)
 	{
 		return s_mBudgets.Get(factionKey);

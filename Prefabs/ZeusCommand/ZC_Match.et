@@ -3,5 +3,7 @@ GenericEntity {
  components {
   ZC_MatchComponent "{CF059D437EFA5761}" {
   }
+  ZC_SideAssignmentComponent "{0F3888691701A4E4}" {
+  }
  }
 }

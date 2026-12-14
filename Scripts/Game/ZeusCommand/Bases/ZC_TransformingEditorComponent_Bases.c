@@ -3,15 +3,38 @@ modded class SCR_TransformingEditorComponent
 	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
 	override protected void ConfirmEditingServer(SCR_EditorPreviewParams params, int playerID)
 	{
-		if (params.Deserialize() && !ZC_CanMoveEditedEntitiesTo(params))
+		if (params.Deserialize())
 		{
-			PrintFormat("[ZC] Player %1 tried to move units outside their base; move refused.", playerID);
-			Rpc(ConfirmEditingOwner, false);
-			Clean();
-			return;
+			string refusal;
+			if (!ZC_ControlsEditedEntities(playerID))
+				refusal = "units of the other side";
+			else if (!ZC_CanMoveEditedEntitiesTo(params))
+				refusal = "units outside their base";
+
+			if (!refusal.IsEmpty())
+			{
+				PrintFormat("[ZC] Player %1 tried to move %2; move refused.", playerID, refusal);
+				Rpc(ConfirmEditingOwner, false);
+				Clean();
+				return;
+			}
 		}
 
 		super.ConfirmEditingServer(params, playerID);
+	}
+
+	protected bool ZC_ControlsEditedEntities(int playerID)
+	{
+		if (!m_aEditedEntities)
+			return true;
+
+		foreach (SCR_EditableEntityComponent entity : m_aEditedEntities)
+		{
+			Faction faction = entity.GetFaction();
+			if (faction && !ZC_SideAssignmentComponent.CanControlFaction(playerID, faction.GetFactionKey()))
+				return false;
+		}
+		return true;
 	}
 
 	protected bool ZC_CanMoveEditedEntitiesTo(SCR_EditorPreviewParams params)
