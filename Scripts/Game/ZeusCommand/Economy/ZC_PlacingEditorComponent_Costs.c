@@ -1,0 +1,66 @@
+modded class SCR_PlacingEditorComponent
+{
+	protected int m_iZC_PendingCost;
+	protected ZC_SideBudgetComponent m_ZC_PendingBudget;
+
+	// Also runs on the client when an asset is selected in the content browser.
+	override protected bool CanPlaceEntityServer(IEntityComponentSource editableEntitySource, out EEditableEntityBudget blockingBudget, bool updatePreview, bool showNotification, int prefabID = -1, int playerID = -1, SCR_EditorPreviewParams params = null)
+	{
+		m_iZC_PendingCost = 0;
+		m_ZC_PendingBudget = null;
+
+		if (!super.CanPlaceEntityServer(editableEntitySource, blockingBudget, updatePreview, showNotification, prefabID, playerID, params))
+			return false;
+
+		ZC_SideBudgetComponent budget;
+		int cost = ZC_GetPlacementCost(editableEntitySource, budget);
+		if (!budget || cost <= 0)
+			return true;
+
+		if (!budget.CanAfford(cost))
+		{
+			if (playerID > -1)
+				PrintFormat("[ZC] Player %1 cannot afford placement: cost %2, %3 has %4.", playerID, cost, budget.GetFactionKey(), budget.GetPoints());
+
+			return false;
+		}
+
+		m_iZC_PendingCost = cost;
+		m_ZC_PendingBudget = budget;
+		return true;
+	}
+
+	override protected void OnBeforeEntityCreatedServer(ResourceName prefab)
+	{
+		super.OnBeforeEntityCreatedServer(prefab);
+
+		if (m_ZC_PendingBudget && m_iZC_PendingCost > 0)
+		{
+			if (m_ZC_PendingBudget.TrySpend(m_iZC_PendingCost))
+				PrintFormat("[ZC] %1 spent %2 on %3; %4 left.", m_ZC_PendingBudget.GetFactionKey(), m_iZC_PendingCost, prefab, m_ZC_PendingBudget.GetPoints());
+		}
+
+		m_iZC_PendingCost = 0;
+		m_ZC_PendingBudget = null;
+	}
+
+	protected int ZC_GetPlacementCost(IEntityComponentSource editableEntitySource, out ZC_SideBudgetComponent budget)
+	{
+		budget = null;
+
+		if (!editableEntitySource || !m_BudgetManager || HasPlacingFlag(EEditorPlacingFlags.CHARACTER_PLAYER))
+			return 0;
+
+		SCR_EditableEntityUIInfo info = SCR_EditableEntityComponentClass.GetInfo(editableEntitySource);
+		if (!info)
+			return 0;
+
+		budget = ZC_SideBudgetComponent.GetForFaction(info.GetFactionKey());
+		if (!budget)
+			return 0;
+
+		array<ref SCR_EntityBudgetValue> budgetCosts = {};
+		m_BudgetManager.GetBudgetCosts(editableEntitySource, budgetCosts);
+		return budget.ComputeCost(budgetCosts);
+	}
+}
