@@ -1,0 +1,13 @@
+$grp GenericEntity : "{9B12D68C77D53B50}Prefabs/ZeusCommand/ZC_SideBudget.et" {
+ ZC_Budget_US {
+  coords 10 0 10
+ }
+ ZC_Budget_USSR {
+  components {
+   ZC_SideBudgetComponent "{06454D9A7C366CD2}" {
+    m_sFactionKey "USSR"
+   }
+  }
+  coords 20 0 10
+ }
+}

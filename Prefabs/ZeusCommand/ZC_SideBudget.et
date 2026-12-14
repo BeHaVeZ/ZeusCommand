@@ -1,0 +1,9 @@
+GenericEntity {
+ ID "50D04C5E8FF45C52"
+ components {
+  RplComponent "{DB252A93AAC38840}" {
+  }
+  ZC_SideBudgetComponent "{06454D9A7C366CD2}" {
+  }
+ }
+}
