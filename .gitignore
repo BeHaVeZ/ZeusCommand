@@ -1,2 +1,5 @@
 # Workbench-generated resource cache (rebuilt automatically)
 resourceDatabase.rdb
+
+# enfusion-mcp Workbench handler scripts (dev tool only - delete before publishing)
+Scripts/WorkbenchGame/EnfusionMCP/
