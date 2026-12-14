@@ -1,0 +1,21 @@
+ZC_CaptureZone {
+ ID "FCD43D5F81965E66"
+ components {
+  RplComponent "{0BC391300260E279}" {
+   "Rpl State Override" None
+   Streamable Disabled
+  }
+  Hierarchy "{11251756BBBF80F0}" {
+  }
+  SCR_MapDescriptorComponent "{19D320F7DFD7294E}" {
+   ImagesetQuadElement "FIA_Relay_Select"
+   MainType "Icon (generic)"
+  }
+ }
+ TriggerShapeType Sphere
+ SphereRadius 100
+ DrawShape 1
+ TriggerActivationType "All changes"
+ PeriodicQueries 1
+ UpdatePeriod 0.5
+}

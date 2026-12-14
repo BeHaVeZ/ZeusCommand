@@ -1,3 +1,16 @@
+$grp ZC_CaptureZone : "{3C5EE57F83C0E07D}Prefabs/ZeusCommand/ZC_CaptureZone.et" {
+ ZC_Zone_A {
+  coords 6700 152.09 6400
+ }
+ ZC_Zone_B {
+  coords 6700 115.91 5950
+  m_sZoneName "B"
+ }
+ ZC_Zone_C {
+  coords 6700 124.81 6850
+  m_sZoneName "C"
+ }
+}
 $grp GenericEntity : "{6166DD1A1D3AE6F0}Prefabs/ZeusCommand/ZC_SpawnBase.et" {
  ZC_Base_US {
   coords 6200 164.84 6400
@@ -23,4 +36,12 @@ $grp GenericEntity : "{9B12D68C77D53B50}Prefabs/ZeusCommand/ZC_SideBudget.et" {
   }
   coords 20 0 10
  }
+}
+GenericEntity ZC_Match : "{D3FF21D3975A3A84}Prefabs/ZeusCommand/ZC_Match.et" {
+ components {
+  ZC_MatchComponent "{CF059D437EFA5761}" {
+   m_iVictoryScore 300
+  }
+ }
+ coords 30 0 10
 }

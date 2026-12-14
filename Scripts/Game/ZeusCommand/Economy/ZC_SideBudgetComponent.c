@@ -38,6 +38,9 @@ class ZC_SideBudgetComponent : ScriptComponent
 	[RplProp()]
 	protected int m_iIncome;
 
+	[RplProp()]
+	protected int m_iVictoryPoints;
+
 	protected int m_iIncomeBonus;
 	protected RplComponent m_RplComponent;
 	protected ref ScriptInvokerInt m_OnPointsChanged = new ScriptInvokerInt();
@@ -167,6 +170,20 @@ class ZC_SideBudgetComponent : ScriptComponent
 		SetPoints(m_iPoints + amount);
 	}
 
+	int GetVictoryPoints()
+	{
+		return m_iVictoryPoints;
+	}
+
+	void AddVictoryPoints(int points)
+	{
+		if (IsProxy() || points <= 0)
+			return;
+
+		m_iVictoryPoints += points;
+		Replication.BumpMe();
+	}
+
 	void SetIncomeBonus(int bonus)
 	{
 		if (IsProxy())
@@ -208,6 +225,11 @@ class ZC_SideBudgetComponent : ScriptComponent
 		if (s_mBudgets.IsEmpty() || s_mBudgets.GetElement(0) != this)
 			return;
 
+		string victoryTarget;
+		ZC_MatchComponent match = ZC_MatchComponent.GetInstance();
+		if (match)
+			victoryTarget = " / " + match.GetVictoryScore();
+
 		DbgUI.Begin("ZC Budgets");
 		foreach (FactionKey factionKey, ZC_SideBudgetComponent budget : s_mBudgets)
 		{
@@ -215,6 +237,7 @@ class ZC_SideBudgetComponent : ScriptComponent
 			if (budget.GetPoints() >= budget.GetMaxPoints())
 				line += "  AT CAP";
 
+			line += "  |  VP " + budget.GetVictoryPoints() + victoryTarget;
 			DbgUI.Text(line);
 		}
 		DbgUI.End();
