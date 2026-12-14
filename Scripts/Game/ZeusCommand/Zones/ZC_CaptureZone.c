@@ -61,6 +61,11 @@ class ZC_CaptureZone : SCR_CaptureArea
 			GetGame().GetCallqueue().Remove(DrawDebug);
 	}
 
+	static void GetZones(notnull array<ZC_CaptureZone> outZones)
+	{
+		outZones.Copy(s_aZones);
+	}
+
 	string GetZoneName()
 	{
 		return m_sZoneName;

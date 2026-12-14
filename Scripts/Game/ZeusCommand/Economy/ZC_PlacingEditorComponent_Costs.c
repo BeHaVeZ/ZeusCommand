@@ -2,6 +2,9 @@ modded class SCR_PlacingEditorComponent
 {
 	protected int m_iZC_PendingCost;
 	protected ZC_SideBudgetComponent m_ZC_PendingBudget;
+	protected ResourceName m_sZC_CostPrefab;
+	protected ref Resource m_ZC_CostResource;
+	protected IEntityComponentSource m_ZC_CostSource;
 
 	// Also runs on the client when an asset is selected in the content browser.
 	override protected bool CanPlaceEntityServer(IEntityComponentSource editableEntitySource, out EEditableEntityBudget blockingBudget, bool updatePreview, bool showNotification, int prefabID = -1, int playerID = -1, SCR_EditorPreviewParams params = null)
@@ -42,6 +45,39 @@ modded class SCR_PlacingEditorComponent
 
 		m_iZC_PendingCost = 0;
 		m_ZC_PendingBudget = null;
+	}
+
+	override bool CanCreateEntity(out ENotification outNotification = -1, inout SCR_EPreviewState previewStateToShow = SCR_EPreviewState.PLACEABLE, SCR_EditorPreviewParams params = null, int prefabID = -1)
+	{
+		if (!super.CanCreateEntity(outNotification, previewStateToShow, params, prefabID))
+			return false;
+
+		ZC_SideBudgetComponent budget;
+		int cost = ZC_GetSelectedPrefabCost(budget);
+		if (!budget || budget.CanAfford(cost))
+			return true;
+
+		previewStateToShow = SCR_EPreviewState.BLOCKED;
+		outNotification = ENotification.EDITOR_PLACING_NO_ENOUGH_SUPPLIES;
+		return false;
+	}
+
+	int ZC_GetSelectedPrefabCost(out ZC_SideBudgetComponent budget)
+	{
+		budget = null;
+
+		ResourceName prefab = GetSelectedPrefab();
+		if (prefab.IsEmpty())
+			return 0;
+
+		if (prefab != m_sZC_CostPrefab)
+		{
+			m_sZC_CostPrefab = prefab;
+			m_ZC_CostResource = Resource.Load(prefab);
+			m_ZC_CostSource = SCR_EditableEntityComponentClass.GetEditableEntitySource(m_ZC_CostResource);
+		}
+
+		return ZC_GetPlacementCost(m_ZC_CostSource, budget);
 	}
 
 	protected int ZC_GetPlacementCost(IEntityComponentSource editableEntitySource, out ZC_SideBudgetComponent budget)

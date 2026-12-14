@@ -1,0 +1,13 @@
+TextWidgetClass {
+ Name "Entry"
+ Text "-"
+ "Font Size" 20
+ "Min Font Size" 20
+ "Vertical Alignment" Center
+ FontProperties FontProperties "{CF5C318484A6B172}" {
+  Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+  ShadowSize 2
+  ShadowOffset 1 1
+  ShadowOpacity 0.6
+ }
+}

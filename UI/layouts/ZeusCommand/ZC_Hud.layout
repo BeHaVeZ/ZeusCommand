@@ -1,0 +1,90 @@
+FrameWidgetClass {
+ Name "ZC_HudRoot"
+ "Z Order" 1000
+ {
+  OverlayWidgetClass "{EC4ED471A6F33F2D}" {
+   Name "Panel"
+   Slot FrameWidgetSlot "{89498CAC89F64611}" {
+    Anchor 0.5 0 0.5 0
+    PositionX 0
+    OffsetLeft 0
+    PositionY 56
+    OffsetTop 56
+    SizeX 0
+    OffsetRight 0
+    SizeY 0
+    OffsetBottom 0
+    Alignment 0.5 0
+    SizeToContent 1
+   }
+   {
+    ImageWidgetClass "{66579B66DBFF1C03}" {
+     Name "Background"
+     Slot OverlayWidgetSlot "{F959B832CC372F52}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     Color 0 0 0 0.65
+    }
+    HorizontalLayoutWidgetClass "{EB0B9437C1204EFF}" {
+     Name "Row"
+     Slot OverlayWidgetSlot "{8127BE3126265323}" {
+      HorizontalAlign 1
+      VerticalAlign 1
+      Padding 16 6 16 6
+     }
+     {
+    TextWidgetClass "{BBF3687302E328D7}" {
+     Name "Points"
+     Slot LayoutSlot "{0E15EA87C3A9F54D}" {
+      VerticalAlign 1
+      Padding 0 0 32 0
+     }
+     Text "0 / 0"
+     "Font Size" 20
+     "Min Font Size" 20
+     "Vertical Alignment" Center
+     FontProperties FontProperties "{CF5C318484A6B172}" {
+      Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+      ShadowSize 2
+      ShadowOffset 1 1
+      ShadowOpacity 0.6
+     }
+    }
+    HorizontalLayoutWidgetClass "{E238A65D707F8A26}" {
+     Name "Victory"
+     Slot LayoutSlot "{956EBEC93C47AA0A}" {
+      VerticalAlign 1
+      Padding 0 0 32 0
+     }
+    }
+    HorizontalLayoutWidgetClass "{BB3B42D58C295536}" {
+     Name "Zones"
+     Slot LayoutSlot "{9A3671A8EDBB54B8}" {
+      VerticalAlign 1
+      Padding 0 0 0 0
+     }
+    }
+    TextWidgetClass "{5EC78F468209AEB5}" {
+     Name "Cost"
+     Slot LayoutSlot "{723A05886ECFFF85}" {
+      VerticalAlign 1
+      Padding 32 0 0 0
+     }
+     Text ""
+     "Font Size" 20
+     "Min Font Size" 20
+     "Vertical Alignment" Center
+     FontProperties FontProperties "{CF5C318484A6B172}" {
+      Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+      ShadowSize 2
+      ShadowOffset 1 1
+      ShadowOpacity 0.6
+     }
+    }
+     }
+    }
+   }
+  }
+ }
+}
