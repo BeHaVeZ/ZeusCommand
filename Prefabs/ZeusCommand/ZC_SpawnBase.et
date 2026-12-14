@@ -1,0 +1,7 @@
+GenericEntity {
+ ID "FC0F4254139278C9"
+ components {
+  ZC_SpawnBaseComponent "{107D111E42737F76}" {
+  }
+ }
+}

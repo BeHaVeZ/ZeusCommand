@@ -1,3 +1,16 @@
+$grp GenericEntity : "{6166DD1A1D3AE6F0}Prefabs/ZeusCommand/ZC_SpawnBase.et" {
+ ZC_Base_US {
+  coords 6200 164.84 6400
+ }
+ ZC_Base_USSR {
+  components {
+   ZC_SpawnBaseComponent "{107D111E42737F76}" {
+    m_sFactionKey "USSR"
+   }
+  }
+  coords 7200 61.19 6400
+ }
+}
 $grp GenericEntity : "{9B12D68C77D53B50}Prefabs/ZeusCommand/ZC_SideBudget.et" {
  ZC_Budget_US {
   coords 10 0 10
