@@ -270,6 +270,18 @@ class ZC_SideAssignmentComponent : ScriptComponent
 		if (!IsProxy() && DbgUI.Button("Switch side"))
 			SetPlayerSide(playerId, GetNextSide(side));
 
+		ZC_FogComponent fog = ZC_FogComponent.GetInstance();
+		if (fog && fog.GetView())
+		{
+			bool revealAll = fog.GetView().IsRevealAll();
+			string fogLabel = "Fog: on";
+			if (revealAll)
+				fogLabel = "Fog: off";
+
+			if (DbgUI.Button(fogLabel))
+				fog.GetView().SetRevealAll(!revealAll);
+		}
+
 		ZC_MatchComponent match = ZC_MatchComponent.GetInstance();
 		if (match && match.GetState() == ZC_EMatchState.SETUP)
 		{

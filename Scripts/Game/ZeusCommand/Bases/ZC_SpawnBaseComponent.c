@@ -110,6 +110,9 @@ class ZC_SpawnBaseComponent : ScriptComponent
 		if (!editorManager || !editorManager.IsOpened())
 			return;
 
+		if (ZC_FogComponent.IsHidden(SCR_EditableEntityComponent.GetEditableEntity(GetOwner())))
+			return;
+
 		BaseWorld world = GetGame().GetWorld();
 		vector center = GetOwner().GetOrigin();
 		vector points[DEBUG_CIRCLE_SEGMENTS + 1];

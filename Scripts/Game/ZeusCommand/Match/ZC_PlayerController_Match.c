@@ -26,6 +26,19 @@ modded class SCR_PlayerController
 			opponent.CycleDifficulty_S(GetPlayerId());
 	}
 
+	void ZC_SendSpotted(array<RplId> spotted)
+	{
+		Rpc(RpcDo_ZC_Spotted, spotted);
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Owner)]
+	protected void RpcDo_ZC_Spotted(array<RplId> spotted)
+	{
+		ZC_FogComponent fog = ZC_FogComponent.GetInstance();
+		if (fog && fog.GetView())
+			fog.GetView().SetSpotted(spotted);
+	}
+
 	void ZC_SendMessage(string message)
 	{
 		Rpc(RpcDo_ZC_Message, message);
