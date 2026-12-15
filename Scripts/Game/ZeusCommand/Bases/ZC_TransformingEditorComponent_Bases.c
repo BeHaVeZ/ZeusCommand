@@ -47,6 +47,9 @@ modded class SCR_TransformingEditorComponent
 
 		foreach (SCR_EditableEntityComponent entity : m_aEditedEntities)
 		{
+			if (entity.GetEntityType() == EEditableEntityType.WAYPOINT)
+				continue;
+
 			Faction faction = entity.GetFaction();
 			if (!faction)
 				continue;

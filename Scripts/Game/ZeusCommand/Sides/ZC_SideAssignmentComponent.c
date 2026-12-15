@@ -8,6 +8,8 @@ class ZC_SideAssignmentComponent : ScriptComponent
 	[Attribute("1", desc: "Show the local player's side with a switch button (Workbench / diag builds only)")]
 	protected bool m_bShowDebug;
 
+	protected FactionKey m_sLocalSide;
+
 	protected static ZC_SideAssignmentComponent s_Instance;
 
 	static FactionKey GetPlayerSide(int playerId)
@@ -29,6 +31,29 @@ class ZC_SideAssignmentComponent : ScriptComponent
 			return "";
 
 		return factionKey;
+	}
+
+	static bool AreSidesEnforced()
+	{
+		return s_Instance != null;
+	}
+
+	static bool CanControlEntity(int playerId, SCR_EditableEntityComponent entity)
+	{
+		if (!entity)
+			return true;
+
+		Faction faction = entity.GetFaction();
+		return !faction || CanControlFaction(playerId, faction.GetFactionKey());
+	}
+
+	static bool CanPlaceFaction(int playerId, FactionKey factionKey)
+	{
+		if (factionKey.IsEmpty())
+			return true;
+
+		FactionKey playerSide = GetPlayerSide(playerId);
+		return playerSide.IsEmpty() || playerSide == factionKey;
 	}
 
 	static bool CanControlFaction(int playerId, FactionKey factionKey)
@@ -54,6 +79,9 @@ class ZC_SideAssignmentComponent : ScriptComponent
 			GetGame().GetCallqueue().CallLater(DrawDebug, 0, true);
 #endif
 
+		if (!System.IsConsoleApp())
+			GetGame().GetCallqueue().CallLater(CheckLocalSide, 500, true);
+
 		if (IsProxy())
 			return;
 
@@ -67,6 +95,7 @@ class ZC_SideAssignmentComponent : ScriptComponent
 
 		GetGame().GetCallqueue().Remove(DrawDebug);
 		GetGame().GetCallqueue().Remove(InitServer);
+		GetGame().GetCallqueue().Remove(CheckLocalSide);
 
 		SCR_BaseGameMode gameMode = SCR_BaseGameMode.Cast(GetGame().GetGameMode());
 		if (gameMode)
@@ -112,6 +141,19 @@ class ZC_SideAssignmentComponent : ScriptComponent
 					OnEditorManagerCreated(editorManager);
 			}
 		}
+	}
+
+	protected void CheckLocalSide()
+	{
+		FactionKey side = GetPlayerSide(-1);
+		if (side == m_sLocalSide)
+			return;
+
+		m_sLocalSide = side;
+
+		SCR_ContentBrowserEditorComponent browser = SCR_ContentBrowserEditorComponent.Cast(SCR_ContentBrowserEditorComponent.GetInstance(SCR_ContentBrowserEditorComponent));
+		if (browser)
+			browser.FilterEntries();
 	}
 
 	protected void OnPlayerRegistered(int playerId)
