@@ -4,5 +4,6 @@ GameProject {
  TITLE "ZeusCommand"
  Dependencies {
   "58D0FB3206B6F859"
+  "3C3FFBE252C18C44"
  }
 }

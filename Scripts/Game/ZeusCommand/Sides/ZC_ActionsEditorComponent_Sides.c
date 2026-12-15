@@ -55,7 +55,7 @@ modded class SCR_BaseActionsEditorComponent
 		for (int i = filteredActions.Count() - 1; i >= 0; i--)
 		{
 			if (!ZC_IsActionAllowed(filteredActions[i].GetAction(), m_HoveredEntity, m_SelectedEntities))
-				filteredActions.Remove(i);
+				filteredActions.RemoveOrdered(i);
 		}
 	}
 

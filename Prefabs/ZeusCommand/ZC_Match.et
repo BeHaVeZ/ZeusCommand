@@ -7,6 +7,11 @@ GenericEntity {
   }
   ZC_SideAssignmentComponent "{0F3888691701A4E4}" {
   }
+  UST_SettingsComponent "{5C1E7A90D34B62F8}" {
+   m_Settings UST_Settings "{32849C444F0F62BB}" {
+    m_eDefaultStance ASSAULT
+   }
+  }
   ZC_HudComponent "{B6BE0606A1B5A4AA}" {
    m_sLayout "{79665EBB1391757A}UI/layouts/ZeusCommand/ZC_Hud.layout"
    m_sEntryLayout "{20D3C19452E19006}UI/layouts/ZeusCommand/ZC_HudEntry.layout"

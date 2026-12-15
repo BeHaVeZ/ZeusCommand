@@ -189,7 +189,10 @@ class ZC_HudComponent : ScriptComponent
 
 		if (!budget || cost <= 0)
 		{
-			m_wCost.SetVisible(false);
+			string stance = GetSelectedStance();
+			m_wCost.SetVisible(!stance.IsEmpty());
+			m_wCost.SetText(stance);
+			m_wCost.SetColor(Color.White);
 			return;
 		}
 
@@ -204,6 +207,35 @@ class ZC_HudComponent : ScriptComponent
 			m_wCost.SetTextFormat("Cost %1 - not enough points", cost);
 			m_wCost.SetColor(Color.FromRGBA(255, 90, 90, 255));
 		}
+	}
+
+	protected string GetSelectedStance()
+	{
+		SCR_BaseEditableEntityFilter filter = SCR_BaseEditableEntityFilter.GetInstance(EEditableEntityState.SELECTED);
+		if (!filter)
+			return string.Empty;
+
+		set<SCR_EditableEntityComponent> selected = new set<SCR_EditableEntityComponent>();
+		filter.GetEntities(selected);
+
+		string result;
+		foreach (SCR_EditableEntityComponent entity : selected)
+		{
+			SCR_AIGroup group = SCR_AIGroup.UST_GetGroupOf(entity);
+			if (!group || !ZC_SideAssignmentComponent.CanControlEntity(-1, entity))
+				continue;
+
+			string stance = UST_Stances.GetName(group.UST_GetStance());
+			if (result.IsEmpty())
+				result = stance;
+			else if (result != stance)
+				return "Stance: Mixed";
+		}
+
+		if (result.IsEmpty())
+			return string.Empty;
+
+		return "Stance: " + result;
 	}
 
 	protected void UpdateSetup()
