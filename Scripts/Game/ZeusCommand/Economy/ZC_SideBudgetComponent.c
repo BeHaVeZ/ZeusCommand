@@ -14,7 +14,7 @@ class ZC_SideBudgetComponent : ScriptComponent
 	[Attribute("1000", UIWidgets.EditBox, "Maximum points the side can hold. Income above the cap is lost.", params: "1 inf")]
 	protected int m_iMaxPoints;
 
-	[Attribute("5", UIWidgets.EditBox, "Base income per tick, before bonuses (e.g. from held zones)", params: "0 inf")]
+	[Attribute("2", UIWidgets.EditBox, "Base income per tick, before bonuses (e.g. from held zones)", params: "0 inf")]
 	protected int m_iBaseIncome;
 
 	[Attribute("1", UIWidgets.EditBox, "Seconds between income ticks", params: "0.1 inf")]

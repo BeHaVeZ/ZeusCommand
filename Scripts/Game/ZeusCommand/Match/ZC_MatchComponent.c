@@ -246,7 +246,8 @@ class ZC_MatchComponent : ScriptComponent
 			return;
 
 		string reason;
-		if (!ZC_SetupRules.IsLayoutValid(reason))
+		ZC_OpponentComponent opponent = ZC_OpponentComponent.GetInstance();
+		if (!ZC_SetupRules.IsLayoutValid(reason) || (opponent && !opponent.PlaceBases_S(reason)))
 		{
 			m_aReadyPlayers.Clear();
 			Replication.BumpMe();

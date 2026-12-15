@@ -26,6 +26,9 @@ class ZC_HudComponent : ScriptComponent
 	protected TextWidget m_wReadyText;
 	protected TextWidget m_wMessage;
 	protected ref ZC_HudReadyButtonHandler m_ReadyHandler;
+	protected Widget m_wOpponentButton;
+	protected TextWidget m_wOpponentText;
+	protected ref ZC_HudOpponentButtonHandler m_OpponentHandler;
 
 	protected static const int MESSAGE_DURATION_MS = 5000;
 
@@ -102,6 +105,14 @@ class ZC_HudComponent : ScriptComponent
 		{
 			m_ReadyHandler = new ZC_HudReadyButtonHandler();
 			readyButton.AddHandler(m_ReadyHandler);
+		}
+
+		m_wOpponentText = TextWidget.Cast(m_wRoot.FindAnyWidget("OpponentText"));
+		m_wOpponentButton = m_wRoot.FindAnyWidget("OpponentButton");
+		if (m_wOpponentButton)
+		{
+			m_OpponentHandler = new ZC_HudOpponentButtonHandler();
+			m_wOpponentButton.AddHandler(m_OpponentHandler);
 		}
 
 		return true;
@@ -275,6 +286,13 @@ class ZC_HudComponent : ScriptComponent
 			else
 				m_wReadyText.SetText("Ready");
 		}
+
+		ZC_OpponentComponent opponent = ZC_OpponentComponent.GetInstance();
+		if (m_wOpponentButton)
+			m_wOpponentButton.SetVisible(opponent && match.IsHost(localPlayerId) && ZC_OpponentComponent.HasFreeSide());
+
+		if (m_wOpponentText && opponent)
+			m_wOpponentText.SetText("Opponent: " + ZC_OpponentComponent.GetDifficultyName(opponent.GetDifficulty()));
 	}
 
 	protected string GetReadySummary(ZC_MatchComponent match)
@@ -347,6 +365,18 @@ class ZC_HudReadyButtonHandler : ScriptedWidgetEventHandler
 		ZC_MatchComponent match = ZC_MatchComponent.GetInstance();
 		if (match)
 			ZC_PlayerMessages.RequestReady(!match.IsPlayerReady(SCR_PlayerController.GetLocalPlayerId()));
+
+		return true;
+	}
+}
+
+class ZC_HudOpponentButtonHandler : ScriptedWidgetEventHandler
+{
+	override bool OnClick(Widget w, int x, int y, int button)
+	{
+		SCR_PlayerController controller = SCR_PlayerController.Cast(GetGame().GetPlayerController());
+		if (controller)
+			controller.ZC_RequestNextDifficulty();
 
 		return true;
 	}

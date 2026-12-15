@@ -17,7 +17,7 @@ class ZC_CaptureZone : SCR_CaptureArea
 	[Attribute("1", UIWidgets.EditBox, "Victory points the owner earns per tick", params: "0 inf")]
 	protected int m_iVictoryPointsPerTick;
 
-	[Attribute("1", UIWidgets.EditBox, "Seconds between victory point ticks", params: "0.1 inf")]
+	[Attribute("4", UIWidgets.EditBox, "Seconds between victory point ticks", params: "0.1 inf")]
 	protected float m_fScoreTickInterval;
 
 	[Attribute("1", desc: "Draw the zone and its state (Workbench / diag builds only)")]

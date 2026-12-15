@@ -33,6 +33,18 @@ class ZC_SideAssignmentComponent : ScriptComponent
 		return factionKey;
 	}
 
+	static bool HasPlayers(FactionKey side)
+	{
+		array<int> players = {};
+		GetGame().GetPlayerManager().GetPlayers(players);
+		foreach (int playerId : players)
+		{
+			if (GetPlayerSide(playerId) == side)
+				return true;
+		}
+		return false;
+	}
+
 	static bool AreSidesEnforced()
 	{
 		return s_Instance != null;

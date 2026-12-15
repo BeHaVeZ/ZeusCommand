@@ -135,6 +135,50 @@ FrameWidgetClass {
       ShadowOpacity 0.6
      }
       }
+      ButtonWidgetClass "{6FECE0F434E7C326}" {
+       Name "OpponentButton"
+       Slot LayoutSlot "{3768915930606D6C}" {
+        VerticalAlign 1
+        Padding 0 0 12 0
+       }
+       "Ignore Cursor" 0
+       {
+        OverlayWidgetClass "{A166B55A4AAC8964}" {
+         Name "OpponentOverlay"
+         Slot ButtonWidgetSlot "{3EB5824634A5AAF1}" {
+         }
+         {
+          ImageWidgetClass "{3313104D79F9F911}" {
+           Name "OpponentBackground"
+           Slot OverlayWidgetSlot "{846EB2B3EDB3777E}" {
+            HorizontalAlign 3
+            VerticalAlign 3
+           }
+           Color 0.2 0.3 0.5 0.95
+          }
+          TextWidgetClass "{A2D23EE48ED55A37}" {
+           Name "OpponentText"
+           Slot OverlayWidgetSlot "{BDFBE041FAD8FDA9}" {
+            HorizontalAlign 1
+            VerticalAlign 1
+            Padding 14 4 14 4
+           }
+           Text "Opponent"
+           "Font Size" 18
+           "Min Font Size" 18
+           "Horizontal Alignment" Center
+           "Vertical Alignment" Center
+           FontProperties FontProperties "{CF5C318484A6B172}" {
+      Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+      ShadowSize 2
+      ShadowOffset 1 1
+      ShadowOpacity 0.6
+     }
+          }
+         }
+        }
+       }
+      }
       ButtonWidgetClass "{8F279A3CDCEBE011}" {
        Name "ReadyButton"
        Slot LayoutSlot "{F644585A5A10D164}" {

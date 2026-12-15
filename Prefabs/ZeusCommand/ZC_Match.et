@@ -12,6 +12,73 @@ GenericEntity {
     m_eDefaultStance ASSAULT
    }
   }
+  ZC_OpponentComponent "{345B8AAA9DDD8977}" {
+   m_aDifficulties {
+    ZC_OpponentDifficultySettings "{AB045957B0EEBA45}" {
+     m_fThinkInterval 25
+     m_iMaxSquads 4
+     m_iSquadsPerAttack 1
+     m_iFronts 1
+     m_eSkill ROOKIE
+    }
+    ZC_OpponentDifficultySettings "{BB7C708425FD0E6C}" {
+     m_fThinkInterval 15
+     m_iMaxSquads 6
+     m_iSquadsPerAttack 2
+     m_iFronts 1
+     m_eSkill REGULAR
+    }
+    ZC_OpponentDifficultySettings "{8DEDBF9BDBFCD690}" {
+     m_fThinkInterval 8
+     m_iMaxSquads 8
+     m_iSquadsPerAttack 3
+     m_iFronts 2
+     m_eSkill VETERAN
+    }
+   }
+   m_aSquads {
+    ZC_OpponentSquadEntry "{F79D826D97C74F9E}" {
+     m_sPrefab "{DDF3799FA1387848}Prefabs/Groups/BLUFOR/Group_US_RifleSquad.et"
+     m_iWeight 3
+    }
+    ZC_OpponentSquadEntry "{3F167748B6872B33}" {
+     m_sPrefab "{84E5BBAB25EA23E5}Prefabs/Groups/BLUFOR/Group_US_FireTeam.et"
+     m_iWeight 3
+    }
+    ZC_OpponentSquadEntry "{A338D98B7520D359}" {
+     m_sPrefab "{958039B857396B7B}Prefabs/Groups/BLUFOR/Group_US_MachineGunTeam.et"
+     m_iWeight 1
+    }
+    ZC_OpponentSquadEntry "{3B46901FF70AB991}" {
+     m_sPrefab "{DE747BC9217D383C}Prefabs/Groups/BLUFOR/Group_US_Team_GL.et"
+     m_iWeight 2
+    }
+    ZC_OpponentSquadEntry "{5C389DFDC0D369C2}" {
+     m_sPrefab "{FAEA8B9E1252F56E}Prefabs/Groups/BLUFOR/Group_US_Team_LAT.et"
+     m_iWeight 1
+    }
+    ZC_OpponentSquadEntry "{C06DB7B565346A44}" {
+     m_sPrefab "{E552DABF3636C2AD}Prefabs/Groups/OPFOR/Group_USSR_RifleSquad.et"
+     m_iWeight 3
+    }
+    ZC_OpponentSquadEntry "{CE6B33298A288FD8}" {
+     m_sPrefab "{30ED11AA4F0D41E5}Prefabs/Groups/OPFOR/Group_USSR_FireGroup.et"
+     m_iWeight 3
+    }
+    ZC_OpponentSquadEntry "{F7FB2ED272B939A4}" {
+     m_sPrefab "{A2F75E45C66B1C0A}Prefabs/Groups/OPFOR/Group_USSR_MachineGunTeam.et"
+     m_iWeight 1
+    }
+    ZC_OpponentSquadEntry "{7D53622A61F316F5}" {
+     m_sPrefab "{43C7A28EEB660FF8}Prefabs/Groups/OPFOR/Group_USSR_Team_GL.et"
+     m_iWeight 2
+    }
+    ZC_OpponentSquadEntry "{1814B651B803EDC7}" {
+     m_sPrefab "{2E59ECDA9ED0B993}Prefabs/Groups/OPFOR/Group_USSR_Team_LAT.et"
+     m_iWeight 1
+    }
+   }
+  }
   ZC_HudComponent "{B6BE0606A1B5A4AA}" {
    m_sLayout "{79665EBB1391757A}UI/layouts/ZeusCommand/ZC_Hud.layout"
    m_sEntryLayout "{20D3C19452E19006}UI/layouts/ZeusCommand/ZC_HudEntry.layout"

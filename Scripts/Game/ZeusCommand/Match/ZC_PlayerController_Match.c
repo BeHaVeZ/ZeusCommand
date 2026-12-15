@@ -13,6 +13,19 @@ modded class SCR_PlayerController
 			match.SetPlayerReady(GetPlayerId(), ready);
 	}
 
+	void ZC_RequestNextDifficulty()
+	{
+		Rpc(RpcAsk_ZC_NextDifficulty);
+	}
+
+	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
+	protected void RpcAsk_ZC_NextDifficulty()
+	{
+		ZC_OpponentComponent opponent = ZC_OpponentComponent.GetInstance();
+		if (opponent)
+			opponent.CycleDifficulty_S(GetPlayerId());
+	}
+
 	void ZC_SendMessage(string message)
 	{
 		Rpc(RpcDo_ZC_Message, message);
