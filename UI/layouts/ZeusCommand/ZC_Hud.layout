@@ -86,5 +86,129 @@ FrameWidgetClass {
     }
    }
   }
+  OverlayWidgetClass "{9E3D78E8932A1F7E}" {
+   Name "SetupPanel"
+   Slot FrameWidgetSlot "{3EB0C3B78004BD9E}" {
+    Anchor 0.5 0 0.5 0
+    PositionX 0
+    OffsetLeft 0
+    PositionY 96
+    OffsetTop 96
+    SizeX 0
+    OffsetRight 0
+    SizeY 0
+    OffsetBottom 0
+    Alignment 0.5 0
+    SizeToContent 1
+   }
+   {
+    ImageWidgetClass "{267AFA9B64FD374D}" {
+     Name "SetupBackground"
+     Slot OverlayWidgetSlot "{A2B468C39CAD82E1}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     Color 0.35 0.25 0 0.75
+    }
+    HorizontalLayoutWidgetClass "{B1C7A3E3BA1080F8}" {
+     Name "SetupRow"
+     Slot OverlayWidgetSlot "{B385A4860B119CC9}" {
+      HorizontalAlign 1
+      VerticalAlign 1
+      Padding 16 6 16 6
+     }
+     {
+      TextWidgetClass "{892212C69918407F}" {
+       Name "SetupStatus"
+       Slot LayoutSlot "{1D3574975CEAEFBD}" {
+        VerticalAlign 1
+        Padding 0 0 16 0
+       }
+       Text "SETUP"
+       "Font Size" 18
+       "Min Font Size" 18
+       "Vertical Alignment" Center
+       FontProperties FontProperties "{CF5C318484A6B172}" {
+      Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+      ShadowSize 2
+      ShadowOffset 1 1
+      ShadowOpacity 0.6
+     }
+      }
+      ButtonWidgetClass "{8F279A3CDCEBE011}" {
+       Name "ReadyButton"
+       Slot LayoutSlot "{F644585A5A10D164}" {
+        VerticalAlign 1
+       }
+       "Ignore Cursor" 0
+       {
+        OverlayWidgetClass "{CBA2559C3B27D675}" {
+         Name "ReadyOverlay"
+         Slot ButtonWidgetSlot "{ADE5070ACC695330}" {
+         }
+         {
+          ImageWidgetClass "{96953C41B33367FF}" {
+           Name "ReadyBackground"
+           Slot OverlayWidgetSlot "{9A3AC1CB9B600E3C}" {
+            HorizontalAlign 3
+            VerticalAlign 3
+           }
+           Color 0.15 0.55 0.2 0.95
+          }
+          TextWidgetClass "{E55D2833F30C7887}" {
+           Name "ReadyText"
+           Slot OverlayWidgetSlot "{9156A3C5E2B57A23}" {
+            HorizontalAlign 1
+            VerticalAlign 1
+            Padding 14 4 14 4
+           }
+           Text "Ready"
+           "Font Size" 18
+           "Min Font Size" 18
+           "Horizontal Alignment" Center
+           "Vertical Alignment" Center
+           FontProperties FontProperties "{CF5C318484A6B172}" {
+      Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+      ShadowSize 2
+      ShadowOffset 1 1
+      ShadowOpacity 0.6
+     }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  TextWidgetClass "{3B198D9AFD895C20}" {
+   Name "Message"
+   Slot FrameWidgetSlot "{A5F8A795998DF204}" {
+    Anchor 0.5 0 0.5 0
+    PositionX 0
+    OffsetLeft 0
+    PositionY 140
+    OffsetTop 140
+    SizeX 0
+    OffsetRight 0
+    SizeY 0
+    OffsetBottom 0
+    Alignment 0.5 0
+    SizeToContent 1
+   }
+   "Is Visible" 0
+   Color 1 0.4 0.4 1
+   Text ""
+   "Font Size" 20
+   "Min Font Size" 20
+   "Horizontal Alignment" Center
+   FontProperties FontProperties "{CF5C318484A6B172}" {
+      Font "{EABA4FE9D014CCEF}UI/Fonts/RobotoCondensed/RobotoCondensed_Bold.fnt"
+      ShadowSize 2
+      ShadowOffset 1 1
+      ShadowOpacity 0.6
+     }
+  }
  }
 }

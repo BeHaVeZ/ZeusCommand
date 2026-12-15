@@ -21,6 +21,13 @@ class ZC_HudComponent : ScriptComponent
 	protected Widget m_wZones;
 	protected ref array<TextWidget> m_aVictoryEntries = {};
 	protected ref array<TextWidget> m_aZoneEntries = {};
+	protected Widget m_wSetupPanel;
+	protected TextWidget m_wSetupStatus;
+	protected TextWidget m_wReadyText;
+	protected TextWidget m_wMessage;
+	protected ref ZC_HudReadyButtonHandler m_ReadyHandler;
+
+	protected static const int MESSAGE_DURATION_MS = 5000;
 
 	override void OnPostInit(IEntity owner)
 	{
@@ -64,6 +71,8 @@ class ZC_HudComponent : ScriptComponent
 		UpdateVictory();
 		UpdateZones();
 		UpdateCost();
+		UpdateSetup();
+		UpdateMessage();
 	}
 
 	protected bool CreateHud()
@@ -83,6 +92,18 @@ class ZC_HudComponent : ScriptComponent
 		m_wCost = TextWidget.Cast(m_wRoot.FindAnyWidget("Cost"));
 		m_wVictory = m_wRoot.FindAnyWidget("Victory");
 		m_wZones = m_wRoot.FindAnyWidget("Zones");
+		m_wSetupPanel = m_wRoot.FindAnyWidget("SetupPanel");
+		m_wSetupStatus = TextWidget.Cast(m_wRoot.FindAnyWidget("SetupStatus"));
+		m_wReadyText = TextWidget.Cast(m_wRoot.FindAnyWidget("ReadyText"));
+		m_wMessage = TextWidget.Cast(m_wRoot.FindAnyWidget("Message"));
+
+		Widget readyButton = m_wRoot.FindAnyWidget("ReadyButton");
+		if (readyButton)
+		{
+			m_ReadyHandler = new ZC_HudReadyButtonHandler();
+			readyButton.AddHandler(m_ReadyHandler);
+		}
+
 		return true;
 	}
 
@@ -185,6 +206,80 @@ class ZC_HudComponent : ScriptComponent
 		}
 	}
 
+	protected void UpdateSetup()
+	{
+		if (!m_wSetupPanel)
+			return;
+
+		ZC_MatchComponent match = ZC_MatchComponent.GetInstance();
+		bool inSetup = match && match.GetState() == ZC_EMatchState.SETUP;
+		m_wSetupPanel.SetVisible(inSetup);
+		if (!inSetup)
+			return;
+
+		int localPlayerId = SCR_PlayerController.GetLocalPlayerId();
+		string text = "SETUP   ";
+		if (ZC_SpawnBaseComponent.HasBase(ZC_SideAssignmentComponent.GetPlayerSide(-1)))
+			text += "Drag your base to adjust it";
+		else
+			text += "Place your base: open the browser and search \"Base\"";
+
+		if (match.IsHost(localPlayerId))
+		{
+			array<ZC_CaptureZone> zones = {};
+			ZC_CaptureZone.GetZones(zones);
+			text += string.Format(".   Zones %1 (%2-%3): add with \"Capture\"", zones.Count(), match.GetMinZones(), match.GetMaxZones());
+		}
+
+		text += ".   Then press Ready.     " + GetReadySummary(match);
+
+		if (m_wSetupStatus)
+			m_wSetupStatus.SetText(text);
+
+		if (m_wReadyText)
+		{
+			if (match.IsPlayerReady(localPlayerId))
+				m_wReadyText.SetText("Not ready");
+			else
+				m_wReadyText.SetText("Ready");
+		}
+	}
+
+	protected string GetReadySummary(ZC_MatchComponent match)
+	{
+		array<int> players = {};
+		GetGame().GetPlayerManager().GetPlayers(players);
+
+		string summary;
+		foreach (int playerId : players)
+		{
+			FactionKey side = ZC_SideAssignmentComponent.GetPlayerSide(playerId);
+			if (side.IsEmpty())
+				continue;
+
+			string baseState = "no base";
+			if (ZC_SpawnBaseComponent.HasBase(side))
+				baseState = "base";
+
+			string state = "not ready";
+			if (match.IsPlayerReady(playerId))
+				state = "ready";
+
+			summary += string.Format("%1: %2, %3   ", side, baseState, state);
+		}
+		return summary;
+	}
+
+	protected void UpdateMessage()
+	{
+		if (!m_wMessage)
+			return;
+
+		string message = ZC_PlayerMessages.GetRecentMessage(MESSAGE_DURATION_MS);
+		m_wMessage.SetVisible(!message.IsEmpty());
+		m_wMessage.SetText(message);
+	}
+
 	protected void SetEntryCount(array<TextWidget> entries, Widget parent, int count)
 	{
 		while (entries.Count() < count)
@@ -210,5 +305,17 @@ class ZC_HudComponent : ScriptComponent
 			return Color.White;
 
 		return faction.GetFactionColor();
+	}
+}
+
+class ZC_HudReadyButtonHandler : ScriptedWidgetEventHandler
+{
+	override bool OnClick(Widget w, int x, int y, int button)
+	{
+		ZC_MatchComponent match = ZC_MatchComponent.GetInstance();
+		if (match)
+			ZC_PlayerMessages.RequestReady(!match.IsPlayerReady(SCR_PlayerController.GetLocalPlayerId()));
+
+		return true;
 	}
 }

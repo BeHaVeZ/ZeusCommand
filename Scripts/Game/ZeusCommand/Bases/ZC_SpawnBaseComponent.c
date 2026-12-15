@@ -5,9 +5,6 @@ class ZC_SpawnBaseComponentClass : ScriptComponentClass
 
 class ZC_SpawnBaseComponent : ScriptComponent
 {
-	[Attribute("US", desc: "Faction key of the side that can place units in this base")]
-	protected FactionKey m_sFactionKey;
-
 	[Attribute("150", UIWidgets.EditBox, "Radius in meters in which the side can place units", params: "1 inf")]
 	protected float m_fRadius;
 
@@ -17,6 +14,13 @@ class ZC_SpawnBaseComponent : ScriptComponent
 	protected static const int DEBUG_CIRCLE_SEGMENTS = 48;
 
 	protected static ref array<ZC_SpawnBaseComponent> s_aBases = {};
+
+	protected SCR_FactionAffiliationComponent m_Affiliation;
+
+	static void GetBases(notnull array<ZC_SpawnBaseComponent> outBases)
+	{
+		outBases.Copy(s_aBases);
+	}
 
 	static bool HasBase(FactionKey factionKey)
 	{
@@ -40,7 +44,10 @@ class ZC_SpawnBaseComponent : ScriptComponent
 
 	static bool CanUseLocation(FactionKey factionKey, vector position)
 	{
-		return !HasBase(factionKey) || IsInBaseOf(factionKey, position);
+		if (!HasBase(factionKey))
+			return !ZC_MatchComponent.GetInstance();
+
+		return IsInBaseOf(factionKey, position);
 	}
 
 	override void OnPostInit(IEntity owner)
@@ -51,11 +58,20 @@ class ZC_SpawnBaseComponent : ScriptComponent
 			return;
 
 		s_aBases.Insert(this);
+		m_Affiliation = SCR_FactionAffiliationComponent.Cast(owner.FindComponent(SCR_FactionAffiliationComponent));
 
 #ifdef ENABLE_DIAG
 		if (m_bShowDebug)
 			GetGame().GetCallqueue().CallLater(DrawDebug, 0, true);
 #endif
+	}
+
+	void SetSide_S(FactionKey factionKey)
+	{
+		if (m_Affiliation)
+			m_Affiliation.SetAffiliatedFactionByKey(factionKey);
+
+		PrintFormat("[ZC] %1 placed its base at %2.", factionKey, GetOwner().GetOrigin());
 	}
 
 	override void OnDelete(IEntity owner)
@@ -68,7 +84,14 @@ class ZC_SpawnBaseComponent : ScriptComponent
 
 	FactionKey GetFactionKey()
 	{
-		return m_sFactionKey;
+		if (!m_Affiliation)
+			return string.Empty;
+
+		Faction faction = m_Affiliation.GetAffiliatedFaction();
+		if (!faction)
+			return string.Empty;
+
+		return faction.GetFactionKey();
 	}
 
 	float GetRadius()

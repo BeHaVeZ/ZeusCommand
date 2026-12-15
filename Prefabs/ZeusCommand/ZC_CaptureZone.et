@@ -11,6 +11,33 @@ ZC_CaptureZone {
    ImagesetQuadElement "FIA_Relay_Select"
    MainType "Icon (generic)"
   }
+  ZC_EditableZoneComponent "{9863F06A4F1A1AF2}" {
+   m_EntityType SYSTEM
+   m_UIInfo SCR_EditableEntityUIInfo "{1E808D0E25A3B280}" {
+    Name "Capture zone"
+    Description "Captured by the side with the most units inside; the owner earns victory points."
+    Icon "{1FBE76E25DDFB65C}UI/Textures/Editor/EditableEntities/Systems/EditableEntity_System_ZoneRestriction.edds"
+    IconSetName "System_Default"
+    m_aAuthoredLabels {
+     ENTITYTYPE_SYSTEM
+    }
+    m_bFullBackgroundAssetCard 0
+   }
+   m_bAutoRegister ALWAYS
+   m_bStatic 1
+   m_fMaxDrawDistance 6000
+   m_Flags 32835
+  }
+  SCR_EditableEntityVisibilityChildComponent "{22DC35E229CF7C74}" {
+   m_State 96
+  }
+  SCR_TriggerAreaMeshComponent "{3FEFBA1594B2625E}" {
+   m_vResolution 48
+   m_bFollowTerrain 1
+   m_bStretchMaterial 1
+   m_bActiveEveryFrameOnInit 1
+   m_Material "{0A8FAD171DB3DC49}Assets/Editor/VirtualArea/VirtualArea_01_Focused.emat"
+  }
  }
  TriggerShapeType Sphere
  SphereRadius 100

@@ -1,6 +1,8 @@
 GenericEntity {
  ID "0123DE6EFD8032E9"
  components {
+  RplComponent "{690E8BEC1FD815ED}" {
+  }
   ZC_MatchComponent "{CF059D437EFA5761}" {
   }
   ZC_SideAssignmentComponent "{0F3888691701A4E4}" {

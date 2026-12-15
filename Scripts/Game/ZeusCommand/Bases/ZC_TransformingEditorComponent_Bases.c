@@ -5,15 +5,11 @@ modded class SCR_TransformingEditorComponent
 	{
 		if (params.Deserialize())
 		{
-			string refusal;
-			if (!ZC_ControlsEditedEntities(playerID))
-				refusal = "units of the other side";
-			else if (!ZC_CanMoveEditedEntitiesTo(params))
-				refusal = "units outside their base";
-
+			string refusal = ZC_GetMoveRefusal(params, playerID);
 			if (!refusal.IsEmpty())
 			{
-				PrintFormat("[ZC] Player %1 tried to move %2; move refused.", playerID, refusal);
+				PrintFormat("[ZC] Player %1: %2; move refused.", playerID, refusal);
+				ZC_PlayerMessages.Notify(playerID, refusal);
 				Rpc(ConfirmEditingOwner, false);
 				Clean();
 				return;
@@ -23,27 +19,37 @@ modded class SCR_TransformingEditorComponent
 		super.ConfirmEditingServer(params, playerID);
 	}
 
-	protected bool ZC_ControlsEditedEntities(int playerID)
+	protected string ZC_GetMoveRefusal(SCR_EditorPreviewParams params, int playerID)
 	{
 		if (!m_aEditedEntities)
-			return true;
-
-		foreach (SCR_EditableEntityComponent entity : m_aEditedEntities)
-		{
-			Faction faction = entity.GetFaction();
-			if (faction && !ZC_SideAssignmentComponent.CanControlFaction(playerID, faction.GetFactionKey()))
-				return false;
-		}
-		return true;
-	}
-
-	protected bool ZC_CanMoveEditedEntitiesTo(SCR_EditorPreviewParams params)
-	{
-		if (!m_aEditedEntities)
-			return true;
+			return string.Empty;
 
 		vector transform[4];
 		params.GetWorldTransform(transform);
+
+		string reason;
+		foreach (SCR_EditableEntityComponent entity : m_aEditedEntities)
+		{
+			if (!ZC_SetupRules.IsSetupObject(entity))
+				continue;
+
+			if (m_aEditedEntities.Count() > 1)
+				return "Move bases and zones one at a time";
+
+			if (!ZC_SetupRules.CanEditSetupObject(playerID, entity, reason))
+				return reason;
+
+			if (!ZC_SetupRules.IsLayoutValidWith(entity.GetOwner(), transform[3], reason))
+				return reason;
+
+			return string.Empty;
+		}
+
+		foreach (SCR_EditableEntityComponent entity : m_aEditedEntities)
+		{
+			if (!ZC_SideAssignmentComponent.CanControlEntity(playerID, entity))
+				return "You can only move your own side's units";
+		}
 
 		foreach (SCR_EditableEntityComponent entity : m_aEditedEntities)
 		{
@@ -56,8 +62,9 @@ modded class SCR_TransformingEditorComponent
 
 			FactionKey factionKey = faction.GetFactionKey();
 			if (ZC_SideBudgetComponent.GetForFaction(factionKey) && !ZC_SpawnBaseComponent.CanUseLocation(factionKey, transform[3]))
-				return false;
+				return "Units can only be moved inside your base";
 		}
-		return true;
+
+		return string.Empty;
 	}
 }

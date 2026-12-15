@@ -3,5 +3,38 @@ GenericEntity {
  components {
   ZC_SpawnBaseComponent "{107D111E42737F76}" {
   }
+  RplComponent "{8F96C01742B016F0}" {
+  }
+  Hierarchy "{A8137488800FD2E7}" {
+  }
+  SCR_FactionAffiliationComponent "{26A447F1B2F730C8}" {
+  }
+  ZC_EditableBaseComponent "{2FC6D166E03C295A}" {
+   m_EntityType SYSTEM
+   m_UIInfo SCR_EditableEntityUIInfo "{0D867E84E4118BB4}" {
+    Name "Base"
+    Description "Your side's base. Units can only be placed and moved inside it."
+    Icon "{DD5F23CBB1731598}UI/Textures/Editor/EditableEntities/Systems/EditableEntity_System_Base.edds"
+    IconSetName "System_Default"
+    m_aAuthoredLabels {
+     ENTITYTYPE_SYSTEM
+    }
+    m_bFullBackgroundAssetCard 0
+   }
+   m_bAutoRegister ALWAYS
+   m_bStatic 1
+   m_fMaxDrawDistance 6000
+   m_Flags 32838
+  }
+  SCR_EditableEntityVisibilityChildComponent "{16E4627BA2966805}" {
+   m_State 96
+  }
+  ZC_BaseAreaMeshComponent "{65041EFDF53CD5D0}" {
+   m_vResolution 48
+   m_bFollowTerrain 1
+   m_bStretchMaterial 1
+   m_bActiveEveryFrameOnInit 1
+   m_Material "{0A8FAD171DB3DC49}Assets/Editor/VirtualArea/VirtualArea_01_Focused.emat"
+  }
  }
 }

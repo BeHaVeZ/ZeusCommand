@@ -8,7 +8,7 @@ class ZC_SideAssignmentComponent : ScriptComponent
 	[Attribute("1", desc: "Show the local player's side with a switch button (Workbench / diag builds only)")]
 	protected bool m_bShowDebug;
 
-	protected FactionKey m_sLocalSide;
+	protected string m_sBrowserKey;
 
 	protected static ZC_SideAssignmentComponent s_Instance;
 
@@ -146,10 +146,15 @@ class ZC_SideAssignmentComponent : ScriptComponent
 	protected void CheckLocalSide()
 	{
 		FactionKey side = GetPlayerSide(-1);
-		if (side == m_sLocalSide)
+		string browserKey = string.Format("%1|%2", side, ZC_SpawnBaseComponent.HasBase(side));
+		ZC_MatchComponent match = ZC_MatchComponent.GetInstance();
+		if (match)
+			browserKey += string.Format("|%1|%2", match.GetState(), match.IsHost(SCR_PlayerController.GetLocalPlayerId()));
+
+		if (browserKey == m_sBrowserKey)
 			return;
 
-		m_sLocalSide = side;
+		m_sBrowserKey = browserKey;
 
 		SCR_ContentBrowserEditorComponent browser = SCR_ContentBrowserEditorComponent.Cast(SCR_ContentBrowserEditorComponent.GetInstance(SCR_ContentBrowserEditorComponent));
 		if (browser)
@@ -252,6 +257,18 @@ class ZC_SideAssignmentComponent : ScriptComponent
 
 		if (!IsProxy() && DbgUI.Button("Switch side"))
 			SetPlayerSide(playerId, GetNextSide(side));
+
+		ZC_MatchComponent match = ZC_MatchComponent.GetInstance();
+		if (match && match.GetState() == ZC_EMatchState.SETUP)
+		{
+			bool ready = match.IsPlayerReady(playerId);
+			string label = "Ready";
+			if (ready)
+				label = "Not ready";
+
+			if (DbgUI.Button(label))
+				ZC_PlayerMessages.RequestReady(!ready);
+		}
 
 		DbgUI.End();
 	}

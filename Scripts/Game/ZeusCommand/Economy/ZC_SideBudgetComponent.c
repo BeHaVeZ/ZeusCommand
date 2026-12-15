@@ -217,6 +217,10 @@ class ZC_SideBudgetComponent : ScriptComponent
 
 	protected void OnIncomeTick()
 	{
+		ZC_MatchComponent match = ZC_MatchComponent.GetInstance();
+		if (match && !match.IsMatchRunning())
+			return;
+
 		AddPoints(m_iIncome);
 	}
 

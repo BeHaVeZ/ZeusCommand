@@ -28,7 +28,6 @@ modded class SCR_BaseActionsEditorComponent
 		SCR_ChooseAndSpawnOccupantsContextAction,
 		SCR_SpawnPassengersContextAction,
 		SCR_FillVehicleContextAction,
-		SCR_TakeControlContextAction,
 		SCR_TeleportPlayerHereContextAction,
 		SCR_DisableSimulationContextAction,
 		SCR_EnableSimulationContextAction,
@@ -96,6 +95,9 @@ modded class SCR_BaseActionsEditorComponent
 		}
 
 		int playerID = ZC_GetPlayerID();
+		if (ZC_HasSetupObject(hovered, selected))
+			return ZC_IsSetupActionAllowed(actionType, playerID, hovered, selected);
+
 		if (!actionType.IsInherited(SCR_BaseCommandAction) && !ZC_SideAssignmentComponent.CanControlEntity(playerID, hovered))
 			return false;
 
@@ -106,6 +108,49 @@ modded class SCR_BaseActionsEditorComponent
 				if (!ZC_SideAssignmentComponent.CanControlEntity(playerID, entity))
 					return false;
 			}
+		}
+
+		return true;
+	}
+
+	protected bool ZC_HasSetupObject(SCR_EditableEntityComponent hovered, set<SCR_EditableEntityComponent> selected)
+	{
+		if (ZC_SetupRules.IsSetupObject(hovered))
+			return true;
+
+		if (selected)
+		{
+			foreach (SCR_EditableEntityComponent entity : selected)
+			{
+				if (ZC_SetupRules.IsSetupObject(entity))
+					return true;
+			}
+		}
+		return false;
+	}
+
+	protected bool ZC_IsSetupActionAllowed(typename actionType, int playerID, SCR_EditableEntityComponent hovered, set<SCR_EditableEntityComponent> selected)
+	{
+		if (!actionType.IsInherited(SCR_DeleteSelectedContextAction) && !actionType.IsInherited(SCR_DeleteContextAction))
+			return false;
+
+		set<SCR_EditableEntityComponent> targets = new set<SCR_EditableEntityComponent>();
+		if (hovered)
+			targets.Insert(hovered);
+
+		if (selected)
+		{
+			foreach (SCR_EditableEntityComponent entity : selected)
+			{
+				targets.Insert(entity);
+			}
+		}
+
+		string reason;
+		foreach (SCR_EditableEntityComponent entity : targets)
+		{
+			if (!ZC_SetupRules.CanEditSetupObject(playerID, entity, reason))
+				return false;
 		}
 
 		return true;

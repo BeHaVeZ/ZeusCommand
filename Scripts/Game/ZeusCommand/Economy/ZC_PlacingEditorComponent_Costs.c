@@ -66,9 +66,18 @@ modded class SCR_PlacingEditorComponent
 	{
 		budget = null;
 
+		IEntityComponentSource source = ZC_GetSelectedPrefabSource();
+		if (!source)
+			return 0;
+
+		return ZC_GetPlacementCost(source, budget);
+	}
+
+	IEntityComponentSource ZC_GetSelectedPrefabSource()
+	{
 		ResourceName prefab = GetSelectedPrefab();
 		if (prefab.IsEmpty())
-			return 0;
+			return null;
 
 		if (prefab != m_sZC_CostPrefab)
 		{
@@ -77,7 +86,7 @@ modded class SCR_PlacingEditorComponent
 			m_ZC_CostSource = SCR_EditableEntityComponentClass.GetEditableEntitySource(m_ZC_CostResource);
 		}
 
-		return ZC_GetPlacementCost(m_ZC_CostSource, budget);
+		return m_ZC_CostSource;
 	}
 
 	protected int ZC_GetPlacementCost(IEntityComponentSource editableEntitySource, out ZC_SideBudgetComponent budget)

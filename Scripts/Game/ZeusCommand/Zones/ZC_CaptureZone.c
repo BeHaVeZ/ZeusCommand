@@ -5,7 +5,10 @@ class ZC_CaptureZoneClass : SCR_CaptureAreaClass
 
 class ZC_CaptureZone : SCR_CaptureArea
 {
-	[Attribute("A", desc: "Name shown for this zone")]
+	[Attribute("A", desc: "Name shown for this zone. Zones added during setup get the next free letter.")]
+	protected string m_sAuthoredName;
+
+	[RplProp(onRplName: "OnZoneNameReplicated")]
 	protected string m_sZoneName;
 
 	[Attribute("30", UIWidgets.EditBox, "Seconds a side needs the majority in the zone to capture it", params: "1 inf")]
@@ -29,6 +32,7 @@ class ZC_CaptureZone : SCR_CaptureArea
 	protected float m_fCaptureProgress;
 	protected float m_fScoreTimer;
 	protected SCR_MapDescriptorComponent m_MapDescriptor;
+	protected vector m_vMapPosition;
 
 	protected static const int DEBUG_CIRCLE_SEGMENTS = 48;
 
@@ -40,6 +44,12 @@ class ZC_CaptureZone : SCR_CaptureArea
 
 		if (!GetGame().InPlayMode())
 			return;
+
+		if (m_sZoneName.IsEmpty())
+			m_sZoneName = m_sAuthoredName;
+
+		if (m_pRplComponent && m_pRplComponent.IsMaster() && FindZoneByName(m_sZoneName))
+			m_sZoneName = GetFreeZoneName();
 
 		s_aZones.Insert(this);
 
@@ -71,6 +81,38 @@ class ZC_CaptureZone : SCR_CaptureArea
 		return m_sZoneName;
 	}
 
+	protected static ZC_CaptureZone FindZoneByName(string zoneName)
+	{
+		foreach (ZC_CaptureZone zone : s_aZones)
+		{
+			if (zone.GetZoneName() == zoneName)
+				return zone;
+		}
+		return null;
+	}
+
+	protected static string GetFreeZoneName()
+	{
+		string letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+		for (int i = 0; i < letters.Length(); i++)
+		{
+			string zoneName = letters.Substring(i, 1);
+			if (!FindZoneByName(zoneName))
+				return zoneName;
+		}
+		return (s_aZones.Count() + 1).ToString();
+	}
+
+	protected void OnZoneNameReplicated()
+	{
+		if (!m_MapDescriptor)
+			return;
+
+		MapItem item = m_MapDescriptor.Item();
+		if (item)
+			item.SetDisplayName(m_sZoneName);
+	}
+
 	Faction GetCapturingFaction()
 	{
 		if (m_iCapturingFactionIndex < 0)
@@ -92,6 +134,8 @@ class ZC_CaptureZone : SCR_CaptureArea
 	protected override void OnFrame(IEntity owner, float timeSlice)
 	{
 		super.OnFrame(owner, timeSlice);
+
+		UpdateMapPosition();
 
 		if (!m_pRplComponent || !m_pRplComponent.IsMaster())
 			return;
@@ -206,6 +250,18 @@ class ZC_CaptureZone : SCR_CaptureArea
 		UpdateMapDescriptor();
 	}
 
+	protected void UpdateMapPosition()
+	{
+		vector origin = GetOrigin();
+		if (!m_MapDescriptor || vector.DistanceSqXZ(origin, m_vMapPosition) < 1)
+			return;
+
+		m_vMapPosition = origin;
+		MapItem item = m_MapDescriptor.Item();
+		if (item)
+			item.SetPos(origin[0], origin[2]);
+	}
+
 	protected void InitMapDescriptor()
 	{
 		if (!m_MapDescriptor)
@@ -228,8 +284,8 @@ class ZC_CaptureZone : SCR_CaptureArea
 		item.SetProps(props);
 		item.SetDisplayName(m_sZoneName);
 
-		vector origin = GetOrigin();
-		item.SetPos(origin[0], origin[2]);
+		m_vMapPosition = GetOrigin();
+		item.SetPos(m_vMapPosition[0], m_vMapPosition[2]);
 		item.SetVisible(true);
 
 		UpdateMapDescriptor();
